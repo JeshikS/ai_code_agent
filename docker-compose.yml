@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    environment:
+      - OLLAMA_ENABLE_OPENAI=1
+      - OLLAMA_ORIGINS=*
+
+  router:
+    build: ./router
+    container_name: ai-router
+    ports:
+      - "11435:11435"
+    depends_on:
+      - ollama
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - chroma_data:/chroma
+
+volumes:
+  ollama_data:
+  chroma_data:

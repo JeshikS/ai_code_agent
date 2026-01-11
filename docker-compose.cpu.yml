@@ -1,0 +1,4 @@
+services:
+  ollama:
+    environment:
+      - OLLAMA_NO_GPU=1
