@@ -4,23 +4,18 @@ services:
   ollama:
     image: ollama/ollama:latest
     container_name: ollama
-    ports:
-      - "11434:11434"
+    network_mode: host
     volumes:
       - ollama_data:/root/.ollama
     environment:
-      - OLLAMA_ENABLE_OPENAI=1
-      - OLLAMA_ORIGINS=*
+      - OLLAMA_HOST=0.0.0.0:11434
 
   router:
     build: ./router
     container_name: ai-router
-    ports:
-      - "11435:11435"
-    depends_on:
-      - ollama
+    network_mode: host
     environment:
-      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_HOST=http://localhost:11434
     volumes:
       - chroma_data:/chroma
 
